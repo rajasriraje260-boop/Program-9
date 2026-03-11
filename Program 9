@@ -1,0 +1,28 @@
+from collections import deque
+
+class Solution:
+    def maxOfSubarrays(self, arr, k):
+        n = len(arr)
+        dq = deque() # Stores indices of elements
+        result = []
+        
+        for i in range(n):
+            # 1. Remove indices that are out of the current window (i - k)
+            if dq and dq[0] <= i - k:
+                dq.popleft()
+            
+            # 2. Maintain Monotonic Property:
+            # Remove elements from the back that are smaller than the current element
+            while dq and arr[dq[-1]] <= arr[i]:
+                dq.pop()
+            
+            # 3. Add current element's index
+            dq.append(i)
+            
+            # 4. Once we've reached at least 'k' elements, start recording the max
+            if i >= k - 1:
+                # The element at the front of the deque is always the maximum
+                result.append(arr[dq[0]])
+                
+        return result
+
